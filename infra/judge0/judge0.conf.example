@@ -1,0 +1,57 @@
+# Copy to judge0.conf and replace every change-me value with a long random string.
+# This file is used twice by docker-compose.yml:
+#   - mounted at /judge0.conf for the Judge0 server and workers
+#   - passed as environment variables to Postgres and Redis
+
+# --- Postgres -----------------------------------------------------------------
+POSTGRES_HOST=db
+POSTGRES_PORT=5432
+POSTGRES_DB=judge0
+POSTGRES_USER=judge0
+POSTGRES_PASSWORD=change-me-postgres-password
+
+# --- Redis --------------------------------------------------------------------
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_PASSWORD=change-me-redis-password
+
+# --- API authentication -------------------------------------------------------
+# The website sends this value in the X-Auth-Token header (JUDGE0_API_KEY).
+# Leaving it empty disables authentication - never do that on a reachable host.
+AUTHN_HEADER=X-Auth-Token
+AUTHN_TOKEN=change-me-long-random-token
+
+# --- Sandbox restrictions -----------------------------------------------------
+# Default limits for every submission. The website also sends per-submission
+# cpu_time_limit, wall_time_limit and memory_limit values.
+CPU_TIME_LIMIT=3
+WALL_TIME_LIMIT=8
+MEMORY_LIMIT=128000
+STACK_LIMIT=64000
+MAX_PROCESSES_AND_OR_THREADS=30
+
+# Per-process/thread limits stop a program from multiplying its CPU or memory.
+ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=true
+ENABLE_PER_PROCESS_AND_THREAD_MEMORY_LIMIT=true
+ALLOW_ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=true
+
+# No network access. ALLOW_ENABLE_NETWORK=false stops a client from turning
+# networking on per submission with enable_network: true.
+ENABLE_NETWORK=false
+ALLOW_ENABLE_NETWORK=false
+
+# No extra files from callers.
+ENABLE_ADDITIONAL_FILES=false
+ALLOW_ENABLE_ADDITIONAL_FILES=false
+
+# Do not let callers override the redirect or command line options we do not use.
+# (Leave these at their defaults.)
+
+# --- Worker / queue -----------------------------------------------------------
+COUNT=1
+MAX_QUEUE_SIZE=100
+INTERVAL=0.1
+
+# --- Telemetry ----------------------------------------------------------------
+# Disable Judge0's own telemetry if you want no outbound callbacks at all.
+JUDGE0_TELEMETRY_ENABLE=false

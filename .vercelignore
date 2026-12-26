@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+tests
+e2e
+infra
+*.md
+!README.md
+.env
+.env*.local
+.git
